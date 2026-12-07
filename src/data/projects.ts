@@ -22,18 +22,25 @@ export const projects: Project[] = [
     name: "EngiMind",
     tagline: "Retrieval-augmented Q&A for engineering datasheets",
     description:
-      "An AI system that lets engineers upload technical datasheets (PDF/CSV) and ask questions, getting answers grounded in exact document citations — page number for PDFs, row number for CSVs — with an honest “not enough information” fallback instead of a hallucinated guess.",
+      "A web app where you upload technical datasheets (PDF/CSV) and ask questions, getting answers grounded in exact document citations — page number for PDFs, row number for CSVs — with an honest “not enough information” reply instead of a hallucinated guess when the documents lack the answer.",
     highlights: [
+      "Measured, not assumed: a hand-written answer key with three checks per question (answer, citation, refusal) scores 18/21 on the 7 core Arduino Mega 2560 questions and 30/33 with four extra questions",
+      "Compared against pasting whole documents into the prompt: the same accuracy (18/21 both) with about 5.8x fewer input tokens per call",
+      "Known failure documented, not hidden: one question misses because the datasheet never uses the words “output voltage” and the right chunk ranks outside the top 8 — hybrid keyword + vector search is the planned fix",
       "FastAPI backend with PostgreSQL + pgvector for similarity search — one database for both relational data and vectors",
       "Token-aware chunking measured with the embedding model's own tokenizer, after a 700-character split let 11 chunks silently exceed the 256-token limit on CJK-heavy pages",
-      "Citation-grounded answers via the Claude API, with a dedicated whole-table chunk for CSVs so counting questions see every row",
-      "Strict Pydantic request validation (extra=\"forbid\") and transactional re-ingestion so a failed upload can't corrupt existing data",
-      "Dockerized Postgres via Compose for a reproducible local environment",
+      "Single-page web UI: drag-and-drop upload, a document library with per-document filtering, and expandable source passages behind every numbered citation",
+      "Strict Pydantic request validation (extra=\"forbid\"), transactional re-ingestion so a failed upload can't corrupt existing data, and Dockerized Postgres via Compose",
     ],
     tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Claude API", "Docker", "Pydantic"],
-    status: "In active development — ingestion pipeline complete, answer generation in progress (~55%)",
-    github: "https://github.com/Mohnogard/engiMind",
+    status:
+      "v1 complete — built with AI pair-programming (Claude); now rebuilding it by hand to learn every line",
+    github: "https://github.com/Mohnogard/EngiMind1",
     featured: true,
+    images: [
+      "/images/engimind/app.png",
+      "/images/engimind/api-citations.png",
+    ],
   },
   {
     slug: "pharmaskincare",
