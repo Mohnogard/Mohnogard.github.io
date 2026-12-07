@@ -34,7 +34,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Claude API", "Docker", "Pydantic"],
     status:
-      "v1 complete — built with AI pair-programming (Claude); now rebuilding it by hand to learn every line",
+      "v1 complete",
     github: "https://github.com/Mohnogard/EngiMind1",
     featured: true,
     images: [
